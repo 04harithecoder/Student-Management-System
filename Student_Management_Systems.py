@@ -1,10 +1,14 @@
 import sys
+import os
+from dotenv import load_dotenv
 import mysql.connector
+
+load_dotenv()
 
 mydb = mysql.connector.connect(
     host='localhost',
     user='root',
-    passwd='91HARI72'
+    passwd=os.getenv('DB_PASSWORD')
 )
 
 crsr = mydb.cursor()
@@ -202,4 +206,5 @@ def runAgain():
         if runAgn.lower() == 'n':
             print("Exciting from code! GoodBye")
             break
+
 runAgain()
